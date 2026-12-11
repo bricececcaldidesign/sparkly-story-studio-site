@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5f1">
+  <meta name="description" content="Sparkly Story Studio is an Anglo-French film and television company based in London and Paris, developing, producing, co-producing and financing romantic comedy series and films.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sparkly Story Studio">
+  <meta property="og:description" content="Anglo-French studio in London and Paris. Romantic comedies and love stories across genres. Series and film: development, production, co-production and financing.">
+  <title>Sparkly Story Studio | London & Paris</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root { --paper:#f8f5f1; --ink:#252125; --wine:#75414e; --muted:#666063; --border:#d7cec7; --serif:Georgia,'Iowan Old Style','Palatino Linotype',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    .wrap { width:min(1080px,calc(100% - 72px)); margin-inline:auto; }
+    .topbar { border-bottom:1px solid var(--border); }
+    .topbar .wrap { min-height:88px; display:flex; align-items:center; justify-content:space-between; gap:26px; }
+    .identity { display:flex; align-items:center; gap:15px; color:var(--ink); text-decoration:none; }
+    .symbol { position:relative; font:italic 40px/.8 var(--serif); color:var(--wine); }
+    .symbol::after { content:'*'; position:absolute; top:-9px; right:-10px; font:normal 17px/1 var(--serif); }
+    .name { font:normal 20px/1.05 var(--serif); letter-spacing:-.045em; }
+    .name span { display:block; }
+    .name span:last-child { color:var(--wine); font-style:italic; }
+    .descriptor { font-size:11px; color:var(--muted); letter-spacing:.1em; text-align:right; line-height:1.6; }
+    main { min-height:calc(100vh - 160px); }
+    .content { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(310px,.82fr); column-gap:clamp(50px,7vw,115px); padding-top:clamp(50px,6vw,90px); padding-bottom:84px; }
+    .eyebrow { color:var(--wine); font-size:11px; letter-spacing:.17em; text-transform:uppercase; font-weight:700; margin:0 0 24px; }
+    h1 { font:normal clamp(51px,5.35vw,79px)/1.055 var(--serif); letter-spacing:-.058em; max-width:600px; margin:0 0 28px; }
+    h1 em { color:var(--wine); font-weight:normal; }
+    .intro p:not(.eyebrow) { color:#4b4549; font-size:15.5px; line-height:1.75; max-width:575px; margin:0 0 18px; }
+    .intro p:last-child { margin-bottom:0; }
+    .intro strong { font-weight:600; color:var(--ink); }
+    .contact { border-left:1px solid var(--border); padding-left:clamp(35px,4.4vw,70px); }
+    .contact h2 { font:normal 40px/1.1 var(--serif); letter-spacing:-.048em; margin:0 0 14px; }
+    .contact .note { font-size:14px; line-height:1.55; color:var(--muted); margin:0 0 34px; }
+    form { display:grid; gap:20px; }
+    label { display:block; font-size:12px; font-weight:600; margin-bottom:8px; }
+    input, textarea { display:block; width:100%; border:1px solid #bdb3ac; border-radius:0; background:transparent; color:var(--ink); font:normal 15px/1.5 var(--sans); padding:13px 14px; outline:0; transition:border-color .2s,box-shadow .2s; }
+    textarea { min-height:122px; resize:vertical; }
+    input:focus, textarea:focus { border-color:var(--wine); box-shadow:0 0 0 2px rgba(117,65,78,.12); }
+    button { appearance:none; background:var(--wine); color:#fff; border:1px solid var(--wine); width:100%; padding:15px 20px; font:600 13px var(--sans); cursor:pointer; transition:background .2s; }
+    button:hover, button:focus-visible { background:#542b37; }
+    .trap { display:none!important; }
+    footer { border-top:1px solid var(--border); padding:24px 0 28px; }
+    footer .wrap { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:30px; align-items:flex-start; }
+    footer p { color:var(--muted); font-size:11px; line-height:1.6; margin:0; }
+    footer strong { color:var(--ink); font-weight:600; }
+    footer .place { font-style:normal; color:var(--muted); font-size:11px; line-height:1.75; }
+    footer .place strong { display:block; color:var(--ink); margin-bottom:2px; }
+    @media (max-width:840px) { .content{grid-template-columns:1fr;gap:55px;padding-top:75px;padding-bottom:80px;} .intro p:not(.eyebrow){max-width:710px;} .contact{border-left:0;border-top:1px solid var(--border);padding:44px 0 0;max-width:650px;} }
+    @media (max-width:540px) { .wrap{width:calc(100% - 38px);} .topbar .wrap{min-height:77px;} .descriptor{font-size:9px;max-width:140px;} .name{font-size:17px;} .symbol{font-size:34px;} .content{padding-top:60px;gap:50px;padding-bottom:55px;} h1{font-size:clamp(45px,12vw,62px);margin-bottom:28px;} .intro p:not(.eyebrow){font-size:15px;line-height:1.72;margin-bottom:19px;} .contact h2{font-size:36px;} footer .wrap{grid-template-columns:1fr 1fr;gap:20px;} footer .wrap > p:first-child{grid-column:1 / -1;} }
+    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto;} *,*::before,*::after{transition:none!important;} }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="identity" href="#top" aria-label="Sparkly Story Studio home">
+        <span class="symbol" aria-hidden="true">S</span>
+        <span class="name"><span>Sparkly Story</span><span>Studio</span></span>
+      </a>
+      <div class="descriptor">Anglo-French film &amp; television<br>London / Paris</div>
+    </div>
+  </header>
+  <main id="top">
+    <div class="wrap content">
+      <section class="intro" aria-labelledby="heading">
+        <p class="eyebrow">Sparkly Story Studio</p>
+        <h1 id="heading">Romantic comedy is <em>our focus.</em></h1>
+        <p><strong>Sparkly Story Studio is an Anglo-French film and television company based in London and Paris.</strong> We develop, produce, co-produce and finance original scripted series and selected feature films.</p>
+        <p><strong>Romantic</strong> comedy is where we feel most at home. We like stories that make us laugh, care deeply about the characters and, more often than not, end well. That does not mean avoiding heartbreak, awkwardness or conflict. It means finding humour and warmth in the complications of love.</p>
+        <p>Our main focus is on series. We also work on feature films and welcome romantic dramas, crime stories and thrillers, as long as love is central to the narrative, not an afterthought.</p>
+        <p>We originate projects and work with writers and producers through development, production, co-production and financing. Our projects are primarily anchored in London or Paris for filming, with other locations whenever the story calls for them.</p>
+        <p>We work in collaboration with <strong>The French Narrative Studio</strong>.</p>
+      </section>
+      <section class="contact" aria-labelledby="contact-heading" id="contact">
+        <h2 id="contact-heading">Contact</h2>
+        <p class="note">For project proposals, production, co-production and financing enquiries.</p>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Contact Sparkly Story Studio">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="trap"><label for="bot-field">Do not fill this field</label><input id="bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off"></p>
+          <div><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="120" required></div>
+          <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" maxlength="254" required></div>
+          <div><label for="message">Message</label><textarea id="message" name="message" maxlength="10000" rows="5" required></textarea></div>
+          <button type="submit">Send message</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><strong>SPARKLY STORY STUDIO LTD</strong><br>Registered in England and Wales<br>Company No. 17522307</p>
+      <address class="place"><strong>London · Registered office</strong>215–221 Borough High Street<br>London SE1 1JA, United Kingdom</address>
+      <address class="place"><strong>Paris</strong>25 rue de Richelieu<br>75001 Paris, France</address>
+    </div>
+  </footer>
+</body>
+</html>
