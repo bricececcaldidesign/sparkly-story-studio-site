@@ -1,0 +1,26 @@
+name: Publish Sparkly temporary secure site
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-netlify.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout public website
+        uses: actions/checkout@v4
+      - name: Deploy anonymously to Netlify HTTPS
+        env:
+          CI: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p public
+          cp index.html favicon.svg public/
+          echo "Deploying 2 public static website files; no secrets, no paid account."
+          npx --yes netlify-cli@latest deploy --allow-anonymous --prod --dir=public --no-build --json | tee /tmp/netlify-deploy.json
+          echo '=== VERIFIED NETLIFY DEPLOY RESULT ==='
+          cat /tmp/netlify-deploy.json
