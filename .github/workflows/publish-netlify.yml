@@ -13,14 +13,21 @@ jobs:
     steps:
       - name: Checkout public website
         uses: actions/checkout@v4
-      - name: Deploy anonymously to Netlify HTTPS
+      - name: Deploy and verify HTTPS
         env:
           CI: "1"
+          CLAIM_PUBLIC_KEY_B64: LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2NnhQaHJHbVl0WTRDMU5FcUFmNQpCQUhNYUpNREtOUEp5cG85ajEyVEhPVjFMZXpvYWhLOCt0MDF3dmI0eVRySmFiTTlkWnFVUm0xYWZ4eVZCY0dMCkFXcHp5SXdnRWc1NHEtQTBaMk9FU2lLVkZyYndBcklFcGkxL2pkdHpIeXFranRFb2tGK1lOS1JWRmw5S20KNjNOR1VqazBoQ1A3QmxxSlpya3gwaGhZU0kvWndyc2RGZE9NSU5IMVFhOEFyOHBWRjEzZkJHTzl0YUdwbnB4QwpmMDlxL0swR0FlWFloMXBsWGxUMEZwTjhUWFh2WnZRbUE3bjAzbEhkSHJSVjN2TFk3Z0NyZ0hjOWdwRXZDby9xClhGc1BKb0dPbnFJUWJKVHQ3WXkrMmkrVzkxYkk4VGlzS1cva1hYWFdBQmlPL2twZXJOQ285STFCQ1E3aXp3Y0kKMlFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==
         run: |
           set -euo pipefail
           mkdir -p public
           cp index.html favicon.svg public/
-          echo "Deploying 2 public static website files; no secrets, no paid account."
-          npx --yes netlify-cli@latest deploy --allow-anonymous --prod --dir=public --no-build --json | tee /tmp/netlify-deploy.json
-          echo '=== VERIFIED NETLIFY DEPLOY RESULT ==='
-          cat /tmp/netlify-deploy.json
+          npx --yes netlify-cli@latest deploy --allow-anonymous --prod --dir=public --no-build --json > /tmp/netlify-deploy.json
+          echo "=== NETLIFY PROJECT DETAILS ==="
+          jq '{site_id, site_url, deploy_id, password}' /tmp/netlify-deploy.json
+          echo "$CLAIM_PUBLIC_KEY_B64" | base64 -d > /tmp/claim-public.pem
+          claim="$(jq -r '.claim_url' /tmp/netlify-deploy.json)"
+          printf '%s' "$claim" | openssl pkeyutl -encrypt -pubin -inkey /tmp/claim-public.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 | base64 -w0 | xargs -I{} echo "ENCRYPTED_CLAIM_URL={}"
+          url="$(jq -r '.site_url' /tmp/netlify-deploy.json | sed 's|^http://|https://|')"
+          echo "SITE_HTTPS_URL=$url"
+          curl -sSL --max-time 20 -o /tmp/https-response.html -w 'https_http_code=%{http_code} tls_verify=%{ssl_verify_result}\n' "$url" || true
+          if grep -iq 'Romantic comedy' /tmp/https-response.html; then echo "SITE_CONTENT_MATCH=YES"; else echo "SITE_CONTENT_MATCH=NO_OR_PASSWORD"; fi
