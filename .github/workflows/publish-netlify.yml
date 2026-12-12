@@ -29,7 +29,12 @@ jobs:
           jq '{site_id, site_url, deploy_id, password}' /tmp/netlify-deploy.json
           echo "$CLAIM_PUBLIC_KEY_B64" | base64 -d > /tmp/claim-public.pem
           claim="$(jq -r '.claim_url' /tmp/netlify-deploy.json)"
-          printf '%s' "$claim" | openssl pkeyutl -encrypt -pubin -inkey /tmp/claim-public.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 | base64 -w0 | xargs -I{} echo "ENCRYPTED_CLAIM_URL={}"
+          printf 'ENCRYPTED_CLAIM_PARTS_B64='
+          printf '%s' "$claim" | fold -bw 100 | while IFS= read -r part; do
+            printf '%s' "$part" | openssl pkeyutl -encrypt -pubin -inkey /tmp/claim-public.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 | base64 -w0
+            printf '.'
+          done
+          printf '\n'
           url="$(jq -r '.site_url' /tmp/netlify-deploy.json | sed 's|^http://|https://|')"
           echo "SITE_HTTPS_URL=$url"
           curl -sSL --max-time 20 -o /tmp/https-response.html -w 'https_http_code=%{http_code} tls_verify=%{ssl_verify_result}\n' "$url" || true
