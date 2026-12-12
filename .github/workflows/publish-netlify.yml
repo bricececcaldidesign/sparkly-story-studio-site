@@ -29,8 +29,10 @@ jobs:
           jq '{site_id, site_url, deploy_id, password}' /tmp/netlify-deploy.json
           echo "$CLAIM_PUBLIC_KEY_B64" | base64 -d > /tmp/claim-public.pem
           claim="$(jq -r '.claim_url' /tmp/netlify-deploy.json)"
+          echo "CLAIM_URL_LENGTH=${#claim}"
           printf 'ENCRYPTED_CLAIM_PARTS_B64='
-          printf '%s' "$claim" | fold -bw 100 | while IFS= read -r part; do
+          for (( i=0; i<${#claim}; i+=100 )); do
+            part="${claim:i:100}"
             printf '%s' "$part" | openssl pkeyutl -encrypt -pubin -inkey /tmp/claim-public.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 | base64 -w0
             printf '.'
           done
