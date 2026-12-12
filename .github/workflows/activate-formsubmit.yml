@@ -1,0 +1,32 @@
+name: Activate Sparkly contact form backend
+on:
+  push:
+    paths:
+      - '.github/workflows/activate-formsubmit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  request-activation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 60
+      - name: Send one non-public contact verification to FormSubmit
+        run: |
+          set -euo pipefail
+          email="$(git log --all --format='%ae' | grep -E '^brice.*@gmail\.com$' | head -n1)"
+          if [[ -z "$email" ]]; then echo 'Could not find verified recipient in repo author metadata'; exit 1; fi
+          echo "::add-mask::$email"
+          code="$(curl --retry 1 --max-time 30 -sSL -w '%{http_code}' -o /tmp/formsubmit-response.html \
+            -e 'http://sparklystory.studio/' \
+            -X POST "https://formsubmit.co/$email" \
+            --data-urlencode 'name=Sparkly Story Studio contact setup' \
+            --data-urlencode 'email=sender@example.org' \
+            --data-urlencode 'message=One-time verification of form delivery. No actual user enquiry.' \
+            --data-urlencode '_subject=Sparkly contact form verification' \
+            --data-urlencode '_captcha=false')"
+          echo "FormSubmit HTTP status: $code"
+          if grep -Eqi 'activate|activation|confirm|email' /tmp/formsubmit-response.html; then echo 'Response contains activation/confirmation guidance'; fi
