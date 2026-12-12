@@ -16,11 +16,14 @@ jobs:
       - name: Deploy and verify HTTPS
         env:
           CI: "1"
-          CLAIM_PUBLIC_KEY_B64: LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2NnhQaHJHbVl0WTRDMU5FcUFmNQpCQUhNYUpNREtOUEp5cG85ajEyVEhPVjFMZXpvYWhLOCt0MDF3dmI0eVRySmFiTTlkWnFVUm0xYWZ4eVZCY0dMCkFXcHp5SXdnRWc1NHEtQTBaMk9FU2lLVkZyYndBcklFcGkxL2pkdHpIeXFranRFb2tGK1lOS1JWRmw5S20KNjNOR1VqazBoQ1A3QmxxSlpya3gwaGhZU0kvWndyc2RGZE9NSU5IMVFhOEFyOHBWRjEzZkJHTzl0YUdwbnB4QwpmMDlxL0swR0FlWFloMXBsWGxUMEZwTjhUWFh2WnZRbUE3bjAzbEhkSHJSVjN2TFk3Z0NyZ0hjOWdwRXZDby9xClhGc1BKb0dPbnFJUWJKVHQ3WXkrMmkrVzkxYkk4VGlzS1cva1hYWFdBQmlPL2twZXJOQ285STFCQ1E3aXp3Y0kKMlFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==
+          CLAIM_PUBLIC_KEY_B64: LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2NnhQaHJHbVl0WTRDMU5FcUFmNQpCQUhNYUpNREtOUEp5cG85ajEyVEhPVjFMZXpvYWhLOCt0MDF3dmI0eVRySmFiTTlkWnFVUm0xYWZ4eVZCY0dMCkFXcHp5SXdnRWc1NHE1SEt0QTBaMk9FU2lLVkZyYndBcklFcGkxL2pkdHpIeXFranRFb2tGK1lOS1JWRmw5S20KNjNOR1VqazBoQ1A3QmxxSlpya3gwaGhZU0kvWndyc2RGZE9NSU5IMVFhOEFyOHBWRjEzZkJHTzl0YUdwbnB4QwpmMDlxL0swR0FlWFloMXBsWGxUMEZwTjhUWFh2WnZRbUE3bjAzbEhkSHJSVjN2TFk3Z0NyZ0hjOWdwRXZDby9xClhGc1BKb0dPbnFJUWJKVHQ3WXkrMmkrVzkxYkk4VGlzS1cva1hYWFdBQmlPL2twZXJOQ285STFCQ1E3aXp3Y0kKMlFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==
         run: |
           set -euo pipefail
           mkdir -p public
           cp index.html favicon.svg public/
+          echo "$CLAIM_PUBLIC_KEY_B64" | base64 -d > /tmp/claim-public.pem
+          openssl pkey -pubin -in /tmp/claim-public.pem -noout >/dev/null
+          echo "Public key verified"
           npx --yes netlify-cli@latest deploy --allow-anonymous --prod --dir=public --no-build --json > /tmp/netlify-deploy.json
           echo "=== NETLIFY PROJECT DETAILS ==="
           jq '{site_id, site_url, deploy_id, password}' /tmp/netlify-deploy.json
